@@ -457,3 +457,32 @@
   border-radius: 6px;
   cursor: pointer;
 }
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.category-button {
+  padding: 10px 18px;
+  border: 1px solid #222;
+  border-radius: 25px;
+  background: transparent;
+  color: #222;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.category-button:hover,
+.category-button.active {
+  background: #222;
+  color: white;
+}
+
+.no-results {
+  margin: 30px 0;
+  text-align: center;
+}

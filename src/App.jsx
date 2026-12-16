@@ -13,32 +13,48 @@ import { getMovie } from "./tmdb";
 
 import "./App.css";
 
-
 function Home() {
   const [movieOutfits, setMovieOutfits] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const categories = [
+    "All",
+    "Fashion & Rom-Coms",
+    "James Bond",
+    "Marvel",
+    "DC",
+    "Animation & Fantasy"
+  ];
 
   useEffect(() => {
     async function loadMovies() {
-      const results = await Promise.all(
-        outfits.map(async (outfit) => {
-          try {
-            const movie = await getMovie(outfit.movieId);
+      const movieIds = [...new Set(outfits.map((outfit) => outfit.movieId))];
 
-            return {
-              ...outfit,
-              image: movie.poster_path
-                ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
-                : null,
-              year: movie.release_date?.slice(0, 4)
-            };
+      const moviesById = {};
+
+      await Promise.all(
+        movieIds.map(async (movieId) => {
+          try {
+            moviesById[movieId] = await getMovie(movieId);
           } catch (error) {
-            console.error(error);
-            return outfit;
+            console.error(`Could not load movie ${movieId}:`, error);
           }
         })
       );
+
+      const results = outfits.map((outfit) => {
+        const movie = moviesById[outfit.movieId];
+
+        return {
+          ...outfit,
+          image: movie?.poster_path
+            ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+            : null,
+          year: movie?.release_date?.slice(0, 4)
+        };
+      });
 
       setMovieOutfits(results);
       setLoading(false);
@@ -47,11 +63,17 @@ function Home() {
     loadMovies();
   }, []);
 
-  const filteredOutfits = movieOutfits.filter((outfit) =>
-    `${outfit.character} ${outfit.movie} ${outfit.style}`
+  const filteredOutfits = movieOutfits.filter((outfit) => {
+    const matchesSearch = `${outfit.character} ${outfit.movie} ${outfit.style}`
       .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+      .includes(search.toLowerCase());
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      outfit.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
 
   return (
     <div className="app">
@@ -60,12 +82,33 @@ function Home() {
 
       <section id="discover" className="discover">
         <h2>Explore iconic looks</h2>
+
         <SearchBar search={search} setSearch={setSearch} />
+
+        <div className="category-filters">
+          {categories.map((category) => (
+            <button
+              key={category}
+              className={
+                selectedCategory === category
+                  ? "category-button active"
+                  : "category-button"
+              }
+              onClick={() => setSelectedCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
 
         {loading ? (
           <p>Loading movies...</p>
-        ) : (
+        ) : filteredOutfits.length > 0 ? (
           <OutfitGrid outfits={filteredOutfits} />
+        ) : (
+          <p className="no-results">
+            No outfits found. Try another search or category.
+          </p>
         )}
       </section>
     </div>

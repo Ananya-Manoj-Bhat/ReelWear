@@ -66,6 +66,8 @@ const suggestions = JSON.parse(cleanedText);
   }
 });
 
-app.listen(5001, () => {
-  console.log("Gemini backend running on http://localhost:5001");
+const PORT = process.env.PORT || 5001;
+
+app.listen(PORT, () => {
+  console.log(`Gemini backend running on port ${PORT}`);
 });

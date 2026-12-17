@@ -486,3 +486,164 @@
   margin: 30px 0;
   text-align: center;
 }
+
+/* Responsive improvements */
+
+/* Tablet and smaller screens */
+@media (max-width: 768px) {
+  .outfit-grid,
+  .saved-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .discover {
+    padding: 30px 5%;
+  }
+
+  .outfit-detail {
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  .detail-content,
+  .outfit-detail-content {
+    gap: 25px;
+  }
+
+  .detail-info h1,
+  .outfit-detail-info h1 {
+    font-size: 34px;
+  }
+
+  .category-filters {
+    gap: 8px;
+  }
+
+  .category-button {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .saved-page {
+    margin: 30px auto;
+    padding: 20px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 35px 5%;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .discover h2 {
+    font-size: 26px;
+  }
+
+  .outfit-grid,
+  .saved-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .outfit-info {
+    padding: 12px;
+  }
+
+  .outfit-info h3 {
+    font-size: 15px;
+  }
+
+  .outfit-info p {
+    font-size: 12px;
+  }
+
+  .category-filters {
+    gap: 8px;
+  }
+
+  .category-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .search-bar {
+    box-sizing: border-box;
+    padding: 13px 15px;
+  }
+
+  .outfit-detail {
+    padding: 16px;
+    margin: 20px auto;
+  }
+
+  .outfit-detail-info h1,
+  .detail-info h1 {
+    font-size: 30px;
+  }
+
+  .outfit-detail-content img,
+  .detail-content img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .login-page {
+    padding: 25px;
+    margin: 25px 5%;
+  }
+
+  .saved-page {
+    padding: 16px;
+    margin: 20px auto;
+  }
+
+  .saved-page h1 {
+    font-size: 30px;
+  }
+
+  .saved-card {
+    padding: 14px;
+  }
+
+  .shopping-list-item {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .shopping-list,
+  .saved-shopping-list {
+    padding: 16px;
+  }
+}
+
+/* Prevent long content from causing horizontal scrolling */
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}

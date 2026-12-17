@@ -114,7 +114,7 @@ function OutfitDetail() {
 
     try {
       const response = await fetch(
-        "http://localhost:5001/api/shopping-list",
+        `${import.meta.env.VITE_API_URL || "http://localhost:5001"}/api/shopping-list`,
         {
           method: "POST",
           headers: {
